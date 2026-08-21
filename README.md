@@ -105,9 +105,9 @@ Plain-text citations without PDF link annotations are still outside this feature
 
 ## Installation
 
-See [`INSTALL.md`](INSTALL.md).
+Download the current three-file plugin build from the [GitHub Releases page](https://github.com/BirdWithDreams/research-reader-plugin/releases), then follow [`INSTALL.md`](INSTALL.md).
 
-For an existing v0.2.x installation, see [`UPGRADE-3.0.0.md`](UPGRADE-3.0.0.md).
+Version-specific migration notes are kept in [`docs/upgrades/`](docs/upgrades/).
 
 ## Migration from v0.2.x
 
@@ -140,11 +140,11 @@ $env:RESEARCH_READER_FIXTURE_ROOT='<vault>\_library\Papers'
 npm run test:pdf
 ```
 
-`npm run release` produces the bundled three-file Obsidian release (`main.js`, `manifest.json`, and `styles.css`) in `release/research-reader/`.
+`npm run release` produces the bundled three-file Obsidian release (`main.js`, `manifest.json`, and `styles.css`) in `release/research-reader/`. Pushing a `v<version>` tag publishes those files as a GitHub Release; see [`docs/releases/`](docs/releases/).
 
 ## Audit
 
-See [`CODE-AUDIT-v3.1.2.md`](CODE-AUDIT-v3.1.2.md) for the current identity/reference audit, reproduced failures, design changes, release-state checks, and real-PDF.js regression results.
+See the [current identity/reference audit](docs/audits/v3.1.2.md) for reproduced failures, design changes, release-state checks, and real-PDF.js regression results. Historical audits are indexed in [`docs/audits/`](docs/audits/).
 
 ## License
 

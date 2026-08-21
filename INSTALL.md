@@ -1,8 +1,8 @@
-# Installing Research Reader 3.1.2 in Obsidian
+# Installing Research Reader in Obsidian
 
 ## Manual installation
 
-The ZIP contains a compiled ready-to-install plugin. Node.js/npm are not required for normal installation.
+Download the current release assets (`main.js`, `manifest.json`, and `styles.css`) from the [GitHub Releases page](https://github.com/BirdWithDreams/research-reader-plugin/releases). Node.js/npm are not required for normal installation.
 
 1. Disable/close Research Reader if an older version is installed.
 2. Open your vault folder.
@@ -12,13 +12,7 @@ The ZIP contains a compiled ready-to-install plugin. Node.js/npm are not require
    .obsidian/plugins/research-reader/
    ```
 
-4. Copy **the entire contents** of:
-
-   ```text
-   release/research-reader/
-   ```
-
-   into that plugin directory.
+4. Copy the three downloaded release assets into that plugin directory.
 
 Research Reader 3.1 ships as a bundled three-file plugin. The final folder must include only:
 
@@ -53,9 +47,9 @@ Local TypeScript modules are embedded in `main.js`.
 
 6. Open `.scholar/index.json` externally or with an agent/script and verify the PDF path appears under `lookup.pdf_path`.
 
-## Upgrade from v0.2.x
+## Upgrade from an older version
 
-See [`UPGRADE-3.1.2.md`](UPGRADE-3.1.2.md).
+See the [version-specific upgrade notes](docs/upgrades/).
 
 You may keep the old:
 
@@ -67,7 +61,7 @@ It still contains your settings/API cache.
 
 ## Optional legacy-data migration
 
-From the unpacked source archive:
+From a source checkout:
 
 ```bash
 node scripts/migrate-v0.2.x-to-v3.mjs "<path-to-vault>" --dry-run

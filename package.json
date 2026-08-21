@@ -7,6 +7,7 @@
     "dev": "node esbuild.config.mjs",
     "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
     "release": "npm run build && node scripts/copy-build.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
     "compile:test": "tsc --skipLibCheck",
     "migrate:v3": "node scripts/migrate-v0.2.x-to-v3.mjs",
     "test:schema": "node tests/scholar-store.test.mjs",

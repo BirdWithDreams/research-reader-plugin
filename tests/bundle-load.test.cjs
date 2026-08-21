@@ -4,6 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 const releaseMain = path.resolve(__dirname, '../release/research-reader/main.js');
+const localVaultFixtures = path.resolve(__dirname, '../../Fondation Models Research/_library/Papers');
+const fixtureRoot = process.env.RESEARCH_READER_FIXTURE_ROOT || (fs.existsSync(localVaultFixtures) ? localVaultFixtures : '');
 const originalLoad = Module._load;
 
 class Base {}
@@ -66,13 +68,13 @@ Module._load = function patchedLoad(request, parent, isMain) {
     });
     assert.equal(plugin.__savedData.identityResolverVersion, 3);
 
-    const fixtureRoot = path.resolve(__dirname, '../../fondation-models-research/_library/Papers');
     const fixtureFile = (filename, vaultPath, basename) => {
       const fixturePath = path.join(fixtureRoot, filename);
       const stat = fs.statSync(fixturePath);
       return { path: vaultPath, basename, extension: 'pdf', stat: { mtime: stat.mtimeMs, size: stat.size }, fixturePath };
     };
-    plugin.app = {
+    if (fixtureRoot) {
+      plugin.app = {
       workspace: {
         getLeavesOfType: () => [],
         getMostRecentLeaf: () => null,
@@ -84,7 +86,7 @@ Module._load = function patchedLoad(request, parent, isMain) {
           return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
         },
       },
-    };
+      };
 
     const hu = {
       paperId: '7114785273eb81a09daa128fba66ec8910149bc4',
@@ -146,6 +148,9 @@ Module._load = function patchedLoad(request, parent, isMain) {
     assert.equal(preparedWeng.paper.title, weng.title);
     assert.equal(plugin.pdfSnapshotCache.get(wengFile.path).doi.toLowerCase(), weng.externalIds.DOI.toLowerCase());
     assert.match(plugin.pdfSnapshotCache.get(wengFile.path).title, /Enhancing Multimodal Sentiment Analysis/i);
+    } else {
+      console.log('bundle-load fixture integration: SKIP (set RESEARCH_READER_FIXTURE_ROOT)');
+    }
 
     global.DOMParser = class {
       parseFromString(input) {
