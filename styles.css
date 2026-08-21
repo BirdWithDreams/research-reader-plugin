@@ -1,0 +1,947 @@
+.research-reader {
+  padding: 12px;
+  font-size: var(--font-ui-small);
+}
+
+.research-reader-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.research-reader-title {
+  font-weight: 700;
+  font-size: var(--font-ui-medium);
+}
+
+.research-reader-subtitle,
+.research-reader-muted,
+.research-reader-meta,
+.research-reader-file-path {
+  color: var(--text-muted);
+}
+
+.research-reader-subtitle {
+  margin-top: 2px;
+}
+
+.research-reader-file-path {
+  font-size: var(--font-ui-smaller);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 8px 0 12px;
+}
+
+.research-reader-free-badge {
+  display: inline-block;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-accent);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 3px 6px;
+  margin-bottom: 4px;
+}
+
+.research-reader-icon-button {
+  min-width: 30px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.research-reader-paper-card,
+.research-reader-reference,
+.research-reader-error,
+.research-reader-empty,
+.research-reader-settings-note {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.research-reader-paper-card,
+.research-reader-reference {
+  padding: 10px;
+}
+
+.research-reader-paper-card {
+  margin-bottom: 16px;
+}
+
+.research-reader-paper-title,
+.research-reader-reference-title {
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.research-reader-paper-title {
+  font-size: var(--font-ui-medium);
+}
+
+.research-reader-reference-title.is-clickable {
+  cursor: pointer;
+}
+
+.research-reader-reference-title.is-clickable:hover {
+  color: var(--text-accent);
+}
+
+.research-reader-identifiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.research-reader-chip {
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.research-reader-chip-success {
+  color: var(--text-success);
+}
+
+.research-reader-abstract,
+.research-reader-reference-abstract {
+  margin-top: 10px;
+}
+
+.research-reader-abstract summary,
+.research-reader-reference-abstract summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.research-reader-abstract p,
+.research-reader-reference-abstract p {
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.research-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.research-reader-actions button {
+  font-size: var(--font-ui-smaller);
+  padding: 3px 8px;
+}
+
+.research-reader-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.research-reader-section-title {
+  font-size: var(--font-ui-medium);
+  font-weight: 700;
+}
+
+.research-reader-filter,
+.research-reader-resolve-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.research-reader-filter {
+  margin-bottom: 8px;
+}
+
+.research-reader-reference-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.research-reader-loading,
+.research-reader-error,
+.research-reader-empty {
+  padding: 12px;
+  line-height: 1.5;
+}
+
+.research-reader-error {
+  color: var(--text-error);
+}
+
+.research-reader-error button,
+.research-reader-empty button {
+  margin-top: 8px;
+}
+
+.research-reader-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.research-reader-settings-note {
+  padding: 10px 12px;
+  margin-top: 16px;
+}
+
+.research-reader-settings-note p {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.research-reader-warning {
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+/* v0.2: numbered references + PDF citation popovers */
+.research-reader-reference-heading,
+.research-reader-citation-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.research-reader-reference-number {
+  flex: 0 0 auto;
+  min-width: 30px;
+  color: var(--text-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.research-reader-citation-popover {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  max-height: min(560px, calc(100vh - 20px));
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: var(--shadow-l);
+  font-size: var(--font-ui-small);
+}
+
+.research-reader-citation-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.35;
+  font-size: var(--font-ui-medium);
+}
+
+.research-reader-citation-abstract {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.research-reader-citation-abstract p {
+  margin: 5px 0 0;
+  line-height: 1.48;
+  max-height: 230px;
+  overflow: auto;
+}
+
+.research-reader-citation-popover .research-reader-loading {
+  padding: 4px;
+}
+
+
+/* v0.2.1: high-contrast reference browsing and pinned citation cards */
+.research-reader {
+  color: var(--text-normal);
+}
+
+.research-reader-paper-card,
+.research-reader-reference {
+  background: var(--background-primary);
+  border-color: var(--background-modifier-border-hover);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.research-reader-reference {
+  padding: 11px;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.research-reader-reference:hover {
+  border-color: var(--interactive-accent);
+  background: var(--background-primary-alt);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.research-reader-reference.is-in-vault {
+  border-left: 3px solid var(--text-success);
+}
+
+.research-reader-reference-heading,
+.research-reader-citation-header {
+  gap: 10px;
+}
+
+.research-reader-reference-heading-text,
+.research-reader-citation-heading-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.research-reader-reference-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.research-reader-reference-title {
+  color: var(--text-normal);
+  font-size: 13.5px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.research-reader-reference-title.is-clickable:hover {
+  color: var(--interactive-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.research-reader-reference-meta,
+.research-reader-citation-meta {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.research-reader-reference-identifiers {
+  margin-left: 38px;
+  margin-top: 7px;
+}
+
+.research-reader-chip {
+  border: 1px solid var(--background-modifier-border-hover);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-weight: 550;
+}
+
+.research-reader-chip-success {
+  border-color: var(--text-success);
+  color: var(--text-success);
+  background: var(--background-primary);
+}
+
+.research-reader-reference-abstract {
+  margin: 8px 0 0 38px;
+  padding: 0;
+}
+
+.research-reader-reference-abstract summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--interactive-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.research-reader-reference-abstract summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.research-reader-reference-abstract p {
+  margin-top: 7px;
+  padding: 9px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 12px;
+  line-height: 1.48;
+}
+
+.research-reader-empty-abstract {
+  margin-top: 9px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-style: italic;
+}
+
+.research-reader-reference-empty-abstract {
+  margin-left: 38px;
+}
+
+.research-reader-reference-actions {
+  margin: 9px 0 0 38px;
+  padding-top: 9px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.research-reader-actions button {
+  min-height: 28px;
+  border: 1px solid var(--background-modifier-border-hover);
+  font-weight: 600;
+}
+
+.research-reader-actions button.mod-cta {
+  border-color: var(--interactive-accent);
+}
+
+.research-reader-button-quiet {
+  margin-left: auto;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+
+.research-reader-filter {
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid var(--background-modifier-border-hover);
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.research-reader-filter:focus {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.research-reader-citation-popover {
+  padding: 14px;
+  border: 1px solid var(--background-modifier-border-hover);
+  border-top: 3px solid var(--interactive-accent);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.research-reader-citation-popover.is-pinned {
+  border-color: var(--interactive-accent);
+}
+
+.research-reader-citation-title {
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.research-reader-citation-abstract {
+  margin-top: 11px;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+.research-reader-citation-abstract strong {
+  color: var(--text-normal);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.research-reader-citation-abstract p {
+  margin-top: 6px;
+  color: var(--text-normal);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.research-reader-popover-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--radius-s);
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+}
+
+.research-reader-popover-close:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal) !important;
+}
+
+.research-reader-popover-loading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.research-reader-citation-popover .research-reader-identifiers {
+  margin-top: 9px;
+}
+
+.research-reader-citation-popover .research-reader-actions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.research-reader-citation-popover .research-reader-empty-abstract {
+  margin-top: 11px;
+  padding: 9px 10px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+/* v0.2.2: quieter modern hierarchy, compact scholarly metadata, and desktop popover UX */
+.research-reader-reference {
+  padding: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-primary);
+  box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.research-reader-reference:hover {
+  border-color: var(--background-modifier-border-hover);
+  background: var(--background-primary-alt);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.research-reader-reference.is-in-vault {
+  border-left: 2px solid var(--text-success);
+}
+
+.research-reader-reference-heading,
+.research-reader-citation-header {
+  gap: 9px;
+}
+
+.research-reader-reference-number {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: rgba(var(--interactive-accent-rgb), 0.13);
+  color: var(--interactive-accent);
+  font-size: 10.5px;
+  font-weight: 750;
+  box-shadow: none;
+}
+
+.research-reader-reference-title {
+  color: var(--text-normal);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.28;
+  letter-spacing: -0.006em;
+}
+
+.research-reader-citation-title {
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 680;
+  line-height: 1.28;
+  letter-spacing: -0.008em;
+}
+
+.research-reader-authors {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1.3;
+}
+
+.research-reader-publication {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+  line-height: 1.25;
+}
+
+.research-reader-publication-year {
+  color: var(--text-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.research-reader-publication-venue {
+  color: var(--text-muted);
+  font-size: 10.75px;
+  font-weight: 520;
+}
+
+.research-reader-source-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 7px;
+  color: var(--text-faint);
+  font-size: 9.75px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.research-reader-source-stats > span + span::before {
+  content: '·';
+  margin: 0 6px;
+  color: var(--text-faint);
+}
+
+.research-reader-source-label,
+.research-reader-citation-count {
+  color: var(--text-faint);
+}
+
+.research-reader-vault-state {
+  color: var(--text-success);
+  font-weight: 650;
+}
+
+.research-reader-reference-abstract {
+  margin: 9px 0 0 33px;
+}
+
+.research-reader-reference-abstract summary {
+  min-height: 22px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.research-reader-reference-abstract summary:hover {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.research-reader-reference-abstract[open] summary {
+  color: var(--text-normal);
+}
+
+.research-reader-reference-abstract p {
+  margin: 6px 0 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.research-reader-reference-abstract-missing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0 0 33px;
+  min-height: 24px;
+}
+
+.research-reader-reference-abstract-missing .research-reader-empty-abstract {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 10.75px;
+  font-style: normal;
+}
+
+.research-reader-inline-action {
+  min-height: 22px !important;
+  padding: 1px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text-accent) !important;
+  font-size: 10.75px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.research-reader-inline-action:hover {
+  background: var(--background-modifier-hover) !important;
+}
+
+.research-reader-reference-actions {
+  margin: 10px 0 0 33px;
+  padding-top: 9px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.research-reader-reference-actions button,
+.research-reader-citation-popover .research-reader-actions button {
+  min-height: 27px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border-color: var(--background-modifier-border);
+  font-size: 10.75px;
+  font-weight: 600;
+}
+
+.research-reader-reference-actions button:not(.mod-cta),
+.research-reader-citation-popover .research-reader-actions button:not(.mod-cta) {
+  background: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.research-reader-reference-actions button:not(.mod-cta):hover,
+.research-reader-citation-popover .research-reader-actions button:not(.mod-cta):hover {
+  background: var(--background-modifier-hover);
+}
+
+.research-reader-citation-popover {
+  padding: 14px;
+  border: 1px solid var(--background-modifier-border-hover);
+  border-top: 1px solid var(--background-modifier-border-hover);
+  border-radius: 14px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26), 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.research-reader-citation-popover.is-pinned {
+  border-color: var(--background-modifier-border-hover);
+}
+
+.research-reader-citation-heading-text .research-reader-source-stats {
+  margin-top: 8px;
+}
+
+.research-reader-citation-abstract {
+  margin-top: 12px;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--background-secondary);
+}
+
+.research-reader-citation-abstract strong {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.research-reader-citation-abstract p {
+  margin: 5px 0 0;
+  color: var(--text-normal);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.research-reader-citation-popover .research-reader-empty-abstract {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: var(--background-secondary);
+  color: var(--text-faint);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.research-reader-citation-popover .research-reader-actions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.research-reader-popover-close {
+  width: 28px;
+  height: 28px;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  border-radius: 8px;
+  color: var(--text-faint) !important;
+}
+
+.research-reader-popover-close:hover {
+  color: var(--text-normal) !important;
+}
+
+/* v0.2.3: semantic color accents and denser scholarly metadata */
+.research-reader {
+  --rr-cyan: #0891b2;
+  --rr-blue: #3b82f6;
+  --rr-violet: #8b5cf6;
+  --rr-green: #16a34a;
+  --rr-amber: #d97706;
+}
+
+.research-reader-publication-year {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  color: var(--rr-amber);
+  background: color-mix(in srgb, var(--rr-amber) 10%, transparent);
+  font-size: 9.75px;
+  font-weight: 700;
+}
+
+.research-reader-source-stats {
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.research-reader-source-stats > span + span::before {
+  content: none;
+}
+
+.research-reader-source-stats > span,
+.research-reader-identifiers .research-reader-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  box-sizing: border-box;
+  padding: 1px 5px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 9.25px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.research-reader-source-label.is-arxiv,
+.research-reader-chip.is-arxiv {
+  color: var(--rr-cyan);
+  background: color-mix(in srgb, var(--rr-cyan) 10%, transparent);
+  border-color: color-mix(in srgb, var(--rr-cyan) 22%, transparent);
+}
+
+.research-reader-source-label.is-doi,
+.research-reader-chip.is-doi {
+  color: var(--rr-blue);
+  background: color-mix(in srgb, var(--rr-blue) 9%, transparent);
+  border-color: color-mix(in srgb, var(--rr-blue) 20%, transparent);
+}
+
+.research-reader-citation-count.is-citations,
+.research-reader-chip.is-citations {
+  color: var(--rr-violet);
+  background: color-mix(in srgb, var(--rr-violet) 9%, transparent);
+  border-color: color-mix(in srgb, var(--rr-violet) 20%, transparent);
+}
+
+.research-reader-vault-state.is-vault {
+  color: var(--rr-green);
+  background: color-mix(in srgb, var(--rr-green) 10%, transparent);
+  border-color: color-mix(in srgb, var(--rr-green) 22%, transparent);
+}
+
+.research-reader-reference.is-in-vault {
+  border-left: 3px solid color-mix(in srgb, var(--rr-green) 78%, var(--background-modifier-border));
+}
+
+.research-reader-citation-popover {
+  backdrop-filter: blur(14px);
+}
+
+.research-reader-citation-popover.is-pinned {
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28), 0 0 0 1px color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+}
+
+.research-reader-reference:hover .research-reader-reference-number,
+.research-reader-citation-popover .research-reader-reference-number {
+  background: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+}
+
+/* v0.2.4: bibliography-source clarity */
+.research-reader-reference-number.is-graph-only {
+  width: auto;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-cyan) 14%, transparent);
+  color: var(--color-cyan);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.research-reader-raw-citation {
+  margin-top: 5px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* v0.2.5 — identifiers are compact copy targets */
+.research-reader-copy-id {
+  appearance: none;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 120ms ease, filter 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.research-reader-copy-id:hover {
+  filter: brightness(1.06) saturate(1.08);
+  transform: translateY(-1px);
+}
+
+.research-reader-copy-id:active {
+  transform: translateY(0);
+}
+
+.research-reader-copy-id.is-copied {
+  color: var(--text-on-accent, #fff) !important;
+  background: var(--color-green, #2f9e64) !important;
+  border-color: transparent !important;
+}
+
+.research-reader-source-label.research-reader-copy-id,
+.research-reader-chip.research-reader-copy-id {
+  min-height: 0;
+  height: auto;
+  padding: 2px 7px;
+  box-shadow: none;
+}

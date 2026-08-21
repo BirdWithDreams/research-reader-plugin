@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Local build intermediates
+dist/
+*.tsbuildinfo
+
+# OS metadata
+.DS_Store

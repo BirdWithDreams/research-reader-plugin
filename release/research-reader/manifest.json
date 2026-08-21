@@ -1,0 +1,9 @@
+{
+  "id": "research-reader",
+  "name": "Research Reader",
+  "version": "3.1.2",
+  "minAppVersion": "1.7.2",
+  "description": "Free-only scholarly PDF companion with durable .scholar paper/reference manifests, robust citation browsing, and open-access acquisition.",
+  "author": "Research Reader contributors",
+  "isDesktopOnly": false
+}
